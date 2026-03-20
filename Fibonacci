@@ -1,0 +1,18 @@
+start, end = map(int, input().split()) #Ввод для примера работы функции
+
+def fibonacci(start:int, end:int):
+    if start>end:
+        return ["Начало должно быть меньше конца"]
+    first_num, second_num = 0, 1 #Переменные для последовательного отсчета чисел Фибоначчи
+    fibonacci_list = []
+    if start<=0:
+        fibonacci_list = [0,]
+    while (second_num <= end):
+        first_num, second_num = second_num, second_num+first_num
+        if first_num >= start:
+            fibonacci_list.append(first_num)
+    if fibonacci_list == []:
+        return ["В заданном диапазоне нет чисел Фибоначчи"]
+    return fibonacci_list
+
+print(*fibonacci(start,end)) #Вывод для примера работы функции
